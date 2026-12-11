@@ -1,6 +1,52 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>Добро пожаловать в TechBhop</h1>
-<p>Магазин техники и гаджетов.</p>
+<section class="hero">
+    <div class="row aligh-items-center g-4">
+        <div class="col-lg-6">
+            <h1>Техника и гаджеты по лучшим ценам</h1>
+            <p class="my-3">Смартфоны, ноутбуки, наушники и аксессуары с быстрой доставкой</p>
+            <a href="#" class="btn btn-shop">Перейти в каталог</a>
+        </div>
+    <div class="col-lg-6 text-center">
+        <img src="{{url_for('static',filename='images/popular.jpeg')}}" alt="Гаджеты">
+    </div>
+</div>
+</section>
+
+<h2 class="section-title">Популярные товары</h2>
+<div class="row g-4">
+    <div class="col-6 col-lg-3">
+        <div class="product-card">
+            <img src="{{url_for('static',filename='images/Iphone.png')}}" alt="Xiaomi 18 Pro">
+            <h3>Смартфон Xiaomi 18 Pro</h3>
+            <div class="price">649&nbsp;990&nbsp;₸</div>
+            <a href="#"class="btn btn-shop">В корзину</a>
+        </div>
+    </div> 
+       <div class="col-6 col-lg-3">
+        <div class="product-card">
+            <img src="{{url_for('static',filename='images/noyt.png')}}" alt="Samsung Book2 Pro 360">
+            <h3>Ноутбук Samsung Book2 Pro 360</h3>
+            <div class="price">804&nbsp;222&nbsp;₸</div>
+            <a href="#"class="btn btn-shop">В корзину</a>
+        </div>
+    </div> 
+    <div class="col-6 col-lg-3">
+        <div class="product-card">
+            <img src="{{url_for('static',filename='images/naushniki.png')}}" alt="Apple AirPod 3">
+            <h3>Наушники Apple AirPod 3</h3>
+            <div class="price">99&nbsp;990&nbsp;₸</div>
+            <a href="#"class="btn btn-shop">В корзину</a>
+        </div>
+    </div> 
+        <div class="col-6 col-lg-3">
+        <div class="product-card">
+            <img src="{{url_for('static',filename='images/chasi.png')}}" alt="Huawei Watch Fit 5">
+            <h3>Huawei Watch Fit 5</h3>
+            <div class="price">84&nbsp;990&nbsp;₸</div>
+            <a href="#"class="btn btn-shop">В корзину</a>
+        </div>
+    </div> 
+</div>
 {% endblock %}
