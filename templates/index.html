@@ -6,7 +6,7 @@
         <div class="col-lg-6">
             <h1>Техника и гаджеты по лучшим ценам</h1>
             <p class="my-3">Смартфоны, ноутбуки, наушники и аксессуары с быстрой доставкой</p>
-            <a href="#" class="btn btn-shop">Перейти в каталог</a>
+            <a href="{{ url_for('catalog') }}" class="btn btn-shop">Перейти в каталог</a>
         </div>
     <div class="col-lg-6 text-center">
         <img src="{{url_for('static',filename='images/popular.jpeg')}}" alt="Гаджеты">

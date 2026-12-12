@@ -89,3 +89,14 @@ main{flex:1;}
     padding: 24px;
     font-size: 0.9rem;
 }
+.page-title { font-weight: 700; margin-bottom: 32px; }
+
+.sidebar {
+    background: var(--light);
+    border-radius: 12px;
+    padding: 20px;
+}
+.sidebar h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: 16px; }
+.sidebar li { margin-bottom: 12px; }
+.sidebar a { color: var(--dark); text-decoration: none; }
+.sidebar a:hover { color: var(--brand); }
