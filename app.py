@@ -1,6 +1,13 @@
 from flask import Flask, render_template, abort
 
 app = Flask(__name__)
+from models import db, Category, Product, Order, OrderItem
+
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///techbhop.db"
+db.init_app(app)
+
+with app.app_context():
+    db.create_all()
 
 CATEGORIES = ["Смартфоны", "Ноутбуки", "Наушники", "Часы"]
 
