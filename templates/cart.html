@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Корзина — TechBhop{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Корзина</h1>
+
+{% if items %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        {% for it in items %}
+        <div class="cart-row">
+            <img src="{{ url_for('static', filename=it.product.image) }}" alt="{{ it.product.title }}">
+            <div class="cart-info">
+                <div class="cart-title">{{ it.product.title }}</div>
+                <div class="muted">{{ it.product.price|money }}</div>
+            </div>
+            <div class="qty">- {{ it.qty }} +</div>
+            <div class="cart-sum">{{ (it.product.price * it.qty)|money }}</div>
+            <a href="#" class="cart-remove">Удалить</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="col-lg-4">
+        <div class="order-box">
+            <h2>Итого</h2>
+            <div class="muted">Товаров: {{ items|length }}</div>
+            <div class="order-total">{{ total|money }}</div>
+
+            <h3>Оформление заказа</h3>
+            <form action="#" method="get">
+                <div class="mb-3">
+                    <label class="form-label" for="name">Имя</label>
+                    <input class="form-control" id="name" name="name" placeholder="Введите имя" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="phone">Телефон</label>
+                    <input class="form-control" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="address">Адрес</label>
+                    <input class="form-control" id="address" name="address" placeholder="Город, улица, дом" required>
+                </div>
+                <button class="btn btn-shop w-100" type="submit">Оформить заказ</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% else %}
+<p class="muted">Корзина пуста.</p>
+<a href="{{ url_for('catalog') }}" class="btn btn-shop">Перейти в каталог</a>
+{% endif %}
+{% endblock %}

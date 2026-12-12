@@ -53,6 +53,14 @@ def product(product_id):
         abort(404)
     return render_template("product.html", product=item)
 
-
+@app.route("/cart")
+def cart():
+  
+    items = [
+        {"product": PRODUCTS[0], "qty": 1},
+        {"product": PRODUCTS[2], "qty": 2},
+    ]
+    total = sum(it["product"]["price"] * it["qty"] for it in items)
+    return render_template("cart.html", items=items, total=total)
 if __name__ == "__main__":
     app.run(debug=True)
