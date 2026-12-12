@@ -28,9 +28,11 @@
             {% for p in products %}
             <div class="col-6 col-md-4">
                 <div class="product-card">
-                    <img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.title }}">
-                    <h3>{{ p.title }}</h3>
-                    <div class="price">{{ "{:,}".format(p.price).replace(",", " ") }} ₸</div>
+                    <a href="{{ url_for('product', product_id=p.id) }}">
+                        <img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.title }}">
+                    </a>
+                    <h3><a href="{{ url_for('product', product_id=p.id) }}">{{ p.title }}</a></h3>
+                    <div class="price">{{ p.price|money }}</div>
                     <a href="#" class="btn btn-shop">В корзину</a>
                 </div>
             </div>
