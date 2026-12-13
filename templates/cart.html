@@ -10,7 +10,7 @@
     <div class="col-lg-8">
         {% for it in items %}
         <div class="cart-row">
-            <img src="{{ url_for('static', filename=it.product.image) }}" alt="{{ it.product.title }}">
+            <img src="{{ url_for('static', filename=it.product.image_url) }}" alt="{{ it.product.title }}">
             <div class="cart-info">
                 <div class="cart-title">{{ it.product.title }}</div>
                 <div class="muted">{{ it.product.price|money }}</div>

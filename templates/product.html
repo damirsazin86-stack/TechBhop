@@ -4,29 +4,31 @@
 
 {% block content %}
 <nav class="breadcrumbs">
-    <a href="{{ url_for('catalog') }}">Каталог</a> / {{ product.category }} / {{ product.title }}
+    <a href="{{ url_for('catalog') }}">Каталог</a> / {{ product.category.name }} / {{ product.title }}
 </nav>
 
 <div class="row g-5 mt-1">
     <div class="col-md-6">
         <div class="product-photo">
-            <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.title }}">
+            <img src="{{ url_for('static', filename=product.image_url) }}" alt="{{ product.title }}">
         </div>
     </div>
     <div class="col-md-6">
-        <div class="muted">{{ product.category }}</div>
+        <div class="muted">{{ product.category.name }}</div>
         <h1 class="product-title">{{ product.title }}</h1>
         <div class="price price-lg">{{ product.price|money }}</div>
         <p class="muted my-3">{{ product.description }}</p>
 
-        {% if product.specs %}
+        {% if specs %}
         <h2 class="specs-title">Характеристики</h2>
         <ul class="specs">
-            {% for name, value in product.specs %}
+            {% for name, value in specs %}
             <li><strong>{{ name }}:</strong> {{ value }}</li>
             {% endfor %}
         </ul>
         {% endif %}
+
+        <div class="muted">В наличии: {{ product.stock }} шт.</div>
 
         <div class="d-flex gap-3 align-items-center mt-4">
             <div class="qty">- 1 +</div>

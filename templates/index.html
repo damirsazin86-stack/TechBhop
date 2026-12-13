@@ -16,37 +16,17 @@
 
 <h2 class="section-title">Популярные товары</h2>
 <div class="row g-4">
+    {% for p in products %}
     <div class="col-6 col-lg-3">
         <div class="product-card">
-            <img src="{{url_for('static',filename='images/Iphone.png')}}" alt="Xiaomi 18 Pro">
-            <h3>Смартфон Xiaomi 18 Pro</h3>
-            <div class="price">649&nbsp;990&nbsp;₸</div>
-            <a href="#"class="btn btn-shop">В корзину</a>
+            <a href="{{ url_for('product', product_id=p.id) }}">
+                <img src="{{ url_for('static', filename=p.image_url) }}" alt="{{ p.title }}">
+            </a>
+            <h3><a href="{{ url_for('product', product_id=p.id) }}">{{ p.title }}</a></h3>
+            <div class="price">{{ p.price|money }}</div>
+            <a href="#" class="btn btn-shop">В корзину</a>
         </div>
-    </div> 
-       <div class="col-6 col-lg-3">
-        <div class="product-card">
-            <img src="{{url_for('static',filename='images/noyt.png')}}" alt="Samsung Book2 Pro 360">
-            <h3>Ноутбук Samsung Book2 Pro 360</h3>
-            <div class="price">804&nbsp;222&nbsp;₸</div>
-            <a href="#"class="btn btn-shop">В корзину</a>
-        </div>
-    </div> 
-    <div class="col-6 col-lg-3">
-        <div class="product-card">
-            <img src="{{url_for('static',filename='images/naushniki.png')}}" alt="Apple AirPod 3">
-            <h3>Наушники Apple AirPod 3</h3>
-            <div class="price">99&nbsp;990&nbsp;₸</div>
-            <a href="#"class="btn btn-shop">В корзину</a>
-        </div>
-    </div> 
-        <div class="col-6 col-lg-3">
-        <div class="product-card">
-            <img src="{{url_for('static',filename='images/chasi.png')}}" alt="Huawei Watch Fit 5">
-            <h3>Huawei Watch Fit 5</h3>
-            <div class="price">84&nbsp;990&nbsp;₸</div>
-            <a href="#"class="btn btn-shop">В корзину</a>
-        </div>
-    </div> 
+    </div>
+    {% endfor %}
 </div>
 {% endblock %}
