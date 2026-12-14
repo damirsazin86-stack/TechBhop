@@ -15,9 +15,15 @@
                 <div class="cart-title">{{ it.product.title }}</div>
                 <div class="muted">{{ it.product.price|money }}</div>
             </div>
-            <div class="qty">- {{ it.qty }} +</div>
+            <form method="post" action="{{ url_for('cart_update', product_id=it.product.id) }}" class="qty-form">
+                <button type="submit" name="qty" value="{{ it.qty - 1 }}" class="qty-btn">-</button>
+                <span class="qty-value">{{ it.qty }}</span>
+                <button type="submit" name="qty" value="{{ it.qty + 1 }}" class="qty-btn" {{ 'disabled' if it.qty >= it.product.stock }}>+</button>
+            </form>
             <div class="cart-sum">{{ (it.product.price * it.qty)|money }}</div>
-            <a href="#" class="cart-remove">Удалить</a>
+            <form method="post" action="{{ url_for('cart_remove', product_id=it.product.id) }}">
+                <button type="submit" class="cart-remove">Удалить</button>
+            </form>
         </div>
         {% endfor %}
     </div>
@@ -25,7 +31,7 @@
     <div class="col-lg-4">
         <div class="order-box">
             <h2>Итого</h2>
-            <div class="muted">Товаров: {{ items|length }}</div>
+            <div class="muted">Товаров: {{ items|sum(attribute='qty') }} шт.</div>
             <div class="order-total">{{ total|money }}</div>
 
             <h3>Оформление заказа</h3>
