@@ -43,7 +43,7 @@ CATALOG = {
          "Аккумулятор: до 18 часов\n"
          "Порты: 2 × Thunderbolt 4, MagSafe\n"
          "Вес: 1.24 кг"},
-        {"title": "Ноутбук Lenovo IdeaPad 3", "price": 289990, "image": "images/lenovo_IdeaPad 3.avif", "stock": 15,
+        {"title": "Ноутбук Lenovo IdeaPad 3", "price": 289990, "image": "images/IdeaPad 3.avif", "stock": 15,
          "description": "Недорогой ноутбук для учёбы и повседневных задач.", "specs": "Экран: 15.6 дюйма, Full HD (1920×1080)\n"
          "Процессор: AMD Ryzen или Intel Core (зависит от версии)\n"
          "Накопитель: SSD M.2 до 1 ТБ\n"

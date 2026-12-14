@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template,request
 
 from models import db, Category, Product
 
@@ -23,9 +23,26 @@ def index():
 
 @app.route("/catalog")
 def catalog():
-    products = Product.query.order_by(Product.id).all()
+    category_id = request.args.get("category", type=int)
+    q = request.args.get("q", "").strip()
+
+    query = Product.query
+    if category_id:
+        query = query.filter_by(category_id=category_id)
+    products = query.order_by(Product.id).all()
+
+    if q:
+        needle = q.casefold()
+        products = [p for p in products if needle in p.title.casefold()]
+
     categories = Category.query.order_by(Category.name).all()
-    return render_template("catalog.html", products=products, categories=categories)
+    return render_template(
+        "catalog.html",
+        products=products,
+        categories=categories,
+        current_category=category_id,
+        q=q,
+    )
 
 
 @app.route("/product/<int:product_id>")

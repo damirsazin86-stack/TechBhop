@@ -158,3 +158,4 @@ main{flex:1;}
 @media (max-width: 576px) {
     .cart-row { flex-wrap: wrap; }
 }
+.sidebar a.active { color: var(--brand); font-weight: 600; }

@@ -6,38 +6,50 @@
 <h1 class="page-title">Каталог</h1>
 
 <div class="row g-4">
-    <aside class="col-lg-3">
-        <div class="sidebar">
-            <h2>Категории</h2>
-            <ul class="list-unstyled mb-0">
-                <li><a href="#">Все товары</a></li>
-                {% for c in categories %}
-                <li><a href="#">{{ c.name }}</a></li>
-                {% endfor %}
-            </ul>
-        </div>
-    </aside>
+<aside class="col-lg-3">
+<div class="sidebar">
+<h2>Категории</h2>
+<ul class="list-unstyled mb-0">
+<li>
+<a href="{{ url_for('catalog') }}" class="{{ 'active' if not current_category }}">Все товары</a>
+</li>
+{% for c in categories %}
+<li>
+<a href="{{ url_for('catalog', category=c.id) }}" class="{{ 'active' if current_category == c.id }}">{{ c.name }}</a>
+</li>
+{% endfor %}
+</ul>
+</div>
+</aside>
 
-    <section class="col-lg-9">
-        <form class="d-flex gap-2 mb-4">
-            <input class="form-control" type="search" placeholder="Поиск по названию">
-            <button class="btn btn-shop" type="submit">Найти</button>
-        </form>
+<section class="col-lg-9">
+<form class="d-flex gap-2 mb-4" method="get" action="{{ url_for('catalog') }}">
+{% if current_category %}
+<input type="hidden" name="category" value="{{ current_category }}">
+{% endif %}
+<input class="form-control" type="search" name="q" value="{{ q }}" placeholder="Поиск по названию">
+<button class="btn btn-shop" type="submit">Найти</button>
+</form>
 
-        <div class="row g-4">
-            {% for p in products %}
-            <div class="col-6 col-md-4">
-                <div class="product-card">
-                    <a href="{{ url_for('product', product_id=p.id) }}">
-                        <img src="{{ url_for('static', filename=p.image_url) }}" alt="{{ p.title }}">
-                    </a>
-                    <h3><a href="{{ url_for('product', product_id=p.id) }}">{{ p.title }}</a></h3>
-                    <div class="price">{{ p.price|money }}</div>
-                    <a href="#" class="btn btn-shop">В корзину</a>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-    </section>
+{% if products %}
+<div class="row g-4">
+{% for p in products %}
+<div class="col-6 col-md-4">
+<div class="product-card">
+<a href="{{ url_for('product', product_id=p.id) }}">
+<img src="{{ url_for('static', filename=p.image_url) }}" alt="{{ p.title }}">
+</a>
+<h3><a href="{{ url_for('product', product_id=p.id) }}">{{ p.title }}</a></h3>
+<div class="price">{{ p.price|money }}</div>
+<a href="#" class="btn btn-shop">В корзину</a>
+</div>
+</div>
+{% endfor %}
+</div>
+{% else %}
+<p class="muted">Ничего не найдено.</p>
+<a href="{{ url_for('catalog') }}" class="btn btn-shop">Сбросить фильтры</a>
+{% endif %}
+</section>
 </div>
 {% endblock %}
