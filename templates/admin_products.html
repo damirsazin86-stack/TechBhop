@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Товары — админка{% endblock %}
+
+{% block content %}
+{% include "admin_nav.html" %}
+<h1 class="page-title">Товары</h1>
+
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr><th></th><th>№</th><th>Название</th><th>Категория</th><th>Цена</th><th>Остаток</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for p in products %}
+            <tr>
+                <td><img src="{{ url_for('static', filename=p.image_url) }}" alt="" class="admin-thumb"></td>
+                <td>{{ p.id }}</td>
+                <td>{{ p.title }}</td>
+                <td>{{ p.category.name }}</td>
+                <td>{{ p.price|money }}</td>
+                <td>{{ p.stock }}</td>
+                <td><a href="{{ url_for('admin_product_edit', product_id=p.id) }}">Изменить</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

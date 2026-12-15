@@ -35,18 +35,21 @@
             <div class="order-total">{{ total|money }}</div>
 
             <h3>Оформление заказа</h3>
-            <form action="#" method="get">
+            {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+            <form action="{{ url_for('order_create') }}" method="post">
                 <div class="mb-3">
                     <label class="form-label" for="name">Имя</label>
-                    <input class="form-control" id="name" name="name" placeholder="Введите имя" required>
+                    <input class="form-control" id="name" name="name" placeholder="Введите имя" value="{{ form.get('name', '') }}" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label" for="phone">Телефон</label>
-                    <input class="form-control" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+                    <input class="form-control" id="phone" name="phone" placeholder="+7 (___) ___-__-__" value="{{ form.get('phone', '') }}" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label" for="address">Адрес</label>
-                    <input class="form-control" id="address" name="address" placeholder="Город, улица, дом" required>
+                    <input class="form-control" id="address" name="address" placeholder="Город, улица, дом" value="{{ form.get('address', '') }}" required>
                 </div>
                 <button class="btn btn-shop w-100" type="submit">Оформить заказ</button>
             </form>

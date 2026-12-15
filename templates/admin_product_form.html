@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Изменить товар' if product else 'Новый товар' }} — админка{% endblock %}
+
+{% block content %}
+{% include "admin_nav.html" %}
+<h1 class="page-title">{{ 'Изменить товар' if product else 'Новый товар' }}</h1>
+
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data" class="admin-form">
+    <div class="mb-3">
+        <label class="form-label" for="title">Название</label>
+        <input class="form-control" id="title" name="title" value="{{ form.get('title', product.title if product else '') }}" required>
+    </div>
+
+    {% set current = (form.get('category_id', product.category_id if product else '')) | string %}
+    <div class="mb-3">
+        <label class="form-label" for="category_id">Категория</label>
+        <select class="form-select" id="category_id" name="category_id" required>
+            <option value="">Выберите категорию</option>
+            {% for c in categories %}
+            <option value="{{ c.id }}" {{ 'selected' if (c.id | string) == current }}>{{ c.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-6 mb-3">
+            <label class="form-label" for="price">Цена, ₸</label>
+            <input class="form-control" id="price" name="price" type="number" min="0" value="{{ form.get('price', product.price if product else '') }}" required>
+        </div>
+        <div class="col-sm-6 mb-3">
+            <label class="form-label" for="stock">Остаток, шт.</label>
+            <input class="form-control" id="stock" name="stock" type="number" min="0" value="{{ form.get('stock', product.stock if product else '') }}" required>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="description">Описание</label>
+        <textarea class="form-control" id="description" name="description" rows="3">{{ form.get('description', product.description if product else '') }}</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="specs">Характеристики</label>
+        <textarea class="form-control" id="specs" name="specs" rows="6">{{ form.get('specs', product.specs if product else '') }}</textarea>
+        <div class="form-text">Каждая характеристика с новой строки в формате «Название: значение».</div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="image">Фото (png, jpg, webp, до 5 МБ)</label>
+        {% if product %}
+        <div class="mb-2"><img src="{{ url_for('static', filename=product.image_url) }}" alt="" class="admin-thumb"> <span class="muted">Текущее фото. Загрузите новое, чтобы заменить.</span></div>
+        {% endif %}
+        <input class="form-control" id="image" name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+    </div>
+
+    <button class="btn btn-shop" type="submit">Сохранить</button>
+</form>
+{% endblock %}

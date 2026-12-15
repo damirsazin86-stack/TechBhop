@@ -1,0 +1,8 @@
+<div class="admin-nav">
+    <a href="{{ url_for('admin_products') }}">Товары</a>
+    <a href="{{ url_for('admin_product_new') }}">Добавить товар</a>
+    <a href="{{ url_for('admin_orders') }}">Заказы</a>
+    <form method="post" action="{{ url_for('admin_logout') }}" class="ms-auto">
+        <button type="submit" class="cart-remove">Выйти</button>
+    </form>
+</div>

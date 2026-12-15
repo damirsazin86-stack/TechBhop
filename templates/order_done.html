@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Заказ оформлен — TechBhop{% endblock %}
+
+{% block content %}
+<div class="order-done">
+    <h1 class="page-title">Спасибо за заказ!</h1>
+    <p class="muted">Заказ № {{ order.id }} от {{ order.created_at.strftime("%d.%m.%Y %H:%M") }}. Статус: {{ order.status }}.</p>
+
+    <div class="order-box mb-4">
+        {% for it in order.items %}
+        <div class="d-flex justify-content-between py-2 border-bottom">
+            <span>{{ it.product.title }} × {{ it.quantity }}</span>
+            <span class="fw-semibold">{{ (it.price * it.quantity)|money }}</span>
+        </div>
+        {% endfor %}
+        <div class="d-flex justify-content-between pt-3">
+            <span class="fw-semibold">Итого</span>
+            <span class="order-total">{{ order.total_price|money }}</span>
+        </div>
+    </div>
+
+    <p class="mb-1"><strong>Имя:</strong> {{ order.customer_name }}</p>
+    <p class="mb-1"><strong>Телефон:</strong> {{ order.phone }}</p>
+    <p><strong>Адрес:</strong> {{ order.address }}</p>
+
+    <a href="{{ url_for('catalog') }}" class="btn btn-shop">Продолжить покупки</a>
+</div>
+{% endblock %}
