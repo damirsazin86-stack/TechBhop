@@ -53,9 +53,12 @@ def cart_items():
 
 
 @app.context_processor
-def inject_cart_count():
-    return {"cart_count": sum(get_cart().values())}
-
+def inject_globals():
+    # переменные доступны во всех шаблонах
+    return {
+        "cart_count": sum(get_cart().values()),
+        "is_admin": bool(session.get("is_admin")),
+    }
 
 # ---------- страницы магазина ----------
 
@@ -301,6 +304,26 @@ def admin_orders():
     orders = Order.query.order_by(Order.created_at.desc()).all()
     return render_template("admin_orders.html", orders=orders)
 
+# ---------- страницы ошибок ----------
 
+@app.errorhandler(404)
+def not_found(e):
+    return render_template(
+        "error.html", code=404, title="Страница не найдена",
+        text="Такой страницы нет. Возможно, товар удалён или адрес введён с ошибкой."), 404
+
+
+@app.errorhandler(413)
+def too_large(e):
+    return render_template(
+        "error.html", code=413, title="Файл слишком большой",
+        text="Фото не должно быть больше 5 МБ. Вернитесь назад и выберите файл поменьше."), 413
+
+
+@app.errorhandler(500)
+def server_error(e):
+    return render_template(
+        "error.html", code=500, title="Что-то пошло не так",
+        text="На сервере произошла ошибка. Попробуйте позже."), 500
 if __name__ == "__main__":
     app.run(debug=True)

@@ -41,9 +41,13 @@
 </a>
 <h3><a href="{{ url_for('product', product_id=p.id) }}">{{ p.title }}</a></h3>
 <div class="price">{{ p.price|money }}</div>
+{% if p.stock > 0 %}
 <form method="post" action="{{ url_for('cart_add', product_id=p.id) }}">
     <button type="submit" class="btn btn-shop">В корзину</button>
 </form>
+{% else %}
+<button type="button" class="btn btn-shop" disabled>Нет в наличии</button>
+{% endif %}
 </div>
 </div>
 {% endfor %}

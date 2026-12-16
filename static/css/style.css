@@ -204,3 +204,11 @@ main{flex:1;}
 .admin-thumb { width: 48px; height: 48px; object-fit: contain; }
 .admin-login { max-width: 420px; margin: 0 auto; }
 .admin-form { max-width: 720px; }
+.error-page { text-align: center; padding: 60px 0; }
+.error-code { font-size: 5rem; font-weight: 700; color: var(--brand); line-height: 1; }
+.error-page h1 { font-weight: 700; margin: 16px 0 8px; }
+
+.btn-shop:disabled { background: #9CA3AF; color: #fff; cursor: not-allowed; }
+.site-footer a { color: #9CA3AF; text-decoration: none; }
+.site-footer a:hover { color: #fff; }
+.footer-sep { margin: 0 8px; color: #6B7280; }
