@@ -228,6 +228,27 @@ def admin_login():
         error = "Неверный логин или пароль."
     return render_template("admin_login.html", error=error)
 
+@app.post("/admin/products/<int:product_id>/delete")
+@admin_required
+def admin_product_delete(product_id):
+    item = db.get_or_404(Product, product_id)
+
+    if OrderItem.query.filter_by(product_id=item.id).first():
+        products = Product.query.order_by(Product.id).all()
+        error = (f"Товар «{item.title}» есть в оформленных заказах, поэтому его нельзя удалить. "
+                 "Поставьте остаток 0, и он будет отображаться как «Нет в наличии».")
+        return render_template("admin_products.html", products=products, error=error)
+
+    # фото, загруженное через админку, удаляем с диска (картинки из static/images не трогаем)
+    if item.image_url and item.image_url.startswith("uploads/"):
+        try:
+            os.remove(os.path.join(app.static_folder, item.image_url))
+        except OSError:
+            pass
+
+    db.session.delete(item)
+    db.session.commit()
+    return redirect(url_for("admin_products"))
 
 @app.post("/admin/logout")
 def admin_logout():

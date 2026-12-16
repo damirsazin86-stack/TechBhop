@@ -6,10 +6,14 @@
 {% include "admin_nav.html" %}
 <h1 class="page-title">Товары</h1>
 
+{% if error %}
+<div class="alert alert-warning">{{ error }}</div>
+{% endif %}
+
 <div class="table-responsive">
     <table class="table align-middle">
         <thead>
-            <tr><th></th><th>№</th><th>Название</th><th>Категория</th><th>Цена</th><th>Остаток</th><th></th></tr>
+            <tr><th></th><th>№</th><th>Название</th><th>Категория</th><th>Цена</th><th>Остаток</th><th></th><th></th></tr>
         </thead>
         <tbody>
             {% for p in products %}
@@ -21,6 +25,12 @@
                 <td>{{ p.price|money }}</td>
                 <td>{{ p.stock }}</td>
                 <td><a href="{{ url_for('admin_product_edit', product_id=p.id) }}">Изменить</a></td>
+                <td>
+                    <form method="post" action="{{ url_for('admin_product_delete', product_id=p.id) }}"
+                          onsubmit="return confirm('Удалить товар «{{ p.title }}»? Это действие нельзя отменить.');">
+                        <button type="submit" class="cart-remove">Удалить</button>
+                    </form>
+                </td>
             </tr>
             {% endfor %}
         </tbody>
