@@ -23,7 +23,7 @@
                 <ul class="navbar-nav mx-auto">
                     <li class="nav-item"><a class="nav-link" href="{{url_for('index')}}">Главная</a> </li>
                      <li class="nav-item"><a class="nav-link" href="{{ url_for('catalog') }}">Каталог</a> </li>
-                      <li class="nav-item"><a class="nav-link" href="#">О магазине</a> </li>
+                      
                       {% if is_admin %}
 <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_products') }}">Админ-панель</a></li>
 {% endif %}
