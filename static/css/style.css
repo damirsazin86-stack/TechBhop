@@ -212,3 +212,35 @@ main{flex:1;}
 .site-footer a { color: #9CA3AF; text-decoration: none; }
 .site-footer a:hover { color: #fff; }
 .footer-sep { margin: 0 8px; color: #6B7280; }
+/* аккуратные эффекты */
+.product-card { transition: box-shadow 0.2s, transform 0.2s; }
+.product-card:hover {
+    box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+    transform: translateY(-2px);
+}
+.btn-shop { transition: background 0.2s; }
+.form-control:focus, .form-select:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+/* планшет и телефон */
+@media (max-width: 991px) {
+    .site-header .navbar-collapse { padding: 12px 0; }
+    .site-header form { width: 100%; margin-top: 12px; }
+}
+
+@media (max-width: 576px) {
+    .hero { padding: 24px; }
+    .product-card { padding: 12px; }
+    .product-card img { height: 140px; }
+    .product-card h3 { font-size: 0.95rem; }
+    .price { font-size: 1.1rem; }
+    .price-lg { font-size: 1.6rem; }
+    .cart-row img { width: 64px; height: 64px; }
+    .admin-nav { flex-wrap: wrap; gap: 12px 20px; }
+    .error-code { font-size: 3.5rem; }
+}
+@media (max-width: 576px) {
+    .table td, .table th { padding: 8px 6px; font-size: 0.9rem; }
+}

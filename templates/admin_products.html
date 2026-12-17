@@ -13,17 +13,26 @@
 <div class="table-responsive">
     <table class="table align-middle">
         <thead>
-            <tr><th></th><th>№</th><th>Название</th><th>Категория</th><th>Цена</th><th>Остаток</th><th></th><th></th></tr>
+            <tr>
+    <th></th>
+    <th class="d-none d-sm-table-cell">№</th>
+    <th>Название</th>
+    <th class="d-none d-sm-table-cell">Категория</th>
+    <th>Цена</th>
+    <th>Остаток</th>
+    <th></th>
+    <th></th>
+</tr>
         </thead>
         <tbody>
             {% for p in products %}
             <tr>
-                <td><img src="{{ url_for('static', filename=p.image_url) }}" alt="" class="admin-thumb"></td>
-                <td>{{ p.id }}</td>
-                <td>{{ p.title }}</td>
-                <td>{{ p.category.name }}</td>
-                <td>{{ p.price|money }}</td>
-                <td>{{ p.stock }}</td>
+               <td><img src="{{ url_for('static', filename=p.image_url) }}" alt="" class="admin-thumb"></td>
+<td class="d-none d-sm-table-cell">{{ p.id }}</td>
+<td>{{ p.title }}</td>
+<td class="d-none d-sm-table-cell">{{ p.category.name }}</td>
+<td class="text-nowrap">{{ p.price|money }}</td>
+<td>{{ p.stock }}</td>
                 <td><a href="{{ url_for('admin_product_edit', product_id=p.id) }}">Изменить</a></td>
                 <td>
                     <form method="post" action="{{ url_for('admin_product_delete', product_id=p.id) }}"
