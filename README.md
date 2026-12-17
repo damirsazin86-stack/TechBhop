@@ -32,7 +32,7 @@
 
 | Админ-панель | Мобильная версия |
 |---|---|
-| ![Админка](docs/admin.png) | ![Телефон](docs/mobile-1.png) (docs/mobile-2.png) |
+| ![Админка](docs/admin.png) | ![Телефон](docs/mobile-1.png)  ![Телефон](docs/mobile-2.png)  |
 
 ## Запуск проекта
 
