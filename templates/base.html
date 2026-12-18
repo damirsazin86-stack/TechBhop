@@ -31,6 +31,11 @@
               <form class="d-flex align-items-center gap-3" role="search" method="get" action="{{ url_for('catalog') }}">
 <input class="form-control" type="search" name="q" placeholder="Поиск товаров">
       <a class="nav-link text-white fw-semibold text-nowrap" href="{{ url_for('cart') }}">Корзина ({{ cart_count }})</a>
+      {% if current_user %}
+<a class="nav-link text-white text-nowrap" href="{{ url_for('account_orders') }}">{{ current_user.name }}</a>
+{% else %}
+<a class="nav-link text-white text-nowrap" href="{{ url_for('login') }}">Войти</a>
+{% endif %}
                 </form>
             </div>
         </div>

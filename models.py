@@ -1,8 +1,12 @@
 from datetime import datetime
 
 from flask_sqlalchemy import SQLAlchemy
+from werkzeug.security import check_password_hash, generate_password_hash
 
 db = SQLAlchemy()
+
+# Статусы заказа: первые четыре идут по порядку доставки
+ORDER_STATUSES = ["Новый", "Собирается", "В пути", "Доставлен", "Отменён"]
 
 
 class Category(db.Model):
@@ -25,6 +29,24 @@ class Product(db.Model):
     category = db.relationship("Category", back_populates="products")
 
 
+class User(db.Model):
+    __tablename__ = "users"
+
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    password_hash = db.Column(db.String(255), nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.now)
+
+    orders = db.relationship("Order", back_populates="user")
+
+    def set_password(self, password):
+        self.password_hash = generate_password_hash(password)
+
+    def check_password(self, password):
+        return check_password_hash(self.password_hash, password)
+
+
 class Order(db.Model):
     __tablename__ = "orders"
 
@@ -35,7 +57,9 @@ class Order(db.Model):
     total_price = db.Column(db.Integer, nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.now)
     status = db.Column(db.String(30), default="Новый")
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"))  # пусто, если заказ оформил гость
 
+    user = db.relationship("User", back_populates="orders")
     items = db.relationship("OrderItem", back_populates="order", cascade="all, delete-orphan")
 
 

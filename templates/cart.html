@@ -35,6 +35,9 @@
             <div class="order-total">{{ total|money }}</div>
 
             <h3>Оформление заказа</h3>
+            {% if not current_user %}
+<p class="muted small"><a href="{{ url_for('login') }}">Войдите</a> или <a href="{{ url_for('register') }}">зарегистрируйтесь</a>, чтобы следить за статусом заказа.</p>
+{% endif %}
             {% if error %}
             <div class="alert alert-danger">{{ error }}</div>
             {% endif %}

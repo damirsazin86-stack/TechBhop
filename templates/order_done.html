@@ -23,7 +23,11 @@
     <p class="mb-1"><strong>Имя:</strong> {{ order.customer_name }}</p>
     <p class="mb-1"><strong>Телефон:</strong> {{ order.phone }}</p>
     <p><strong>Адрес:</strong> {{ order.address }}</p>
-
+{% if current_user %}
+<a href="{{ url_for('account_orders') }}" class="btn btn-outline-secondary me-2">Мои заказы</a>
+{% else %}
+<p class="muted">Чтобы следить за статусом заказа, <a href="{{ url_for('register') }}">зарегистрируйтесь</a>. Заказ без аккаунта в личном кабинете не появится.</p>
+{% endif %}
     <a href="{{ url_for('catalog') }}" class="btn btn-shop">Продолжить покупки</a>
 </div>
 {% endblock %}

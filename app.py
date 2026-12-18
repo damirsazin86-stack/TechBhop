@@ -7,7 +7,7 @@ from hmac import compare_digest
 from dotenv import load_dotenv
 from flask import Flask, render_template, request, redirect, url_for, session, abort
 
-from models import db, Category, Product, Order, OrderItem
+from models import db, Category, Product, Order, OrderItem, User, ORDER_STATUSES
 
 load_dotenv()
 
@@ -52,14 +52,19 @@ def cart_items():
     return items, total
 
 
+def get_current_user():
+    uid = session.get("user_id")
+    return db.session.get(User, uid) if uid else None
+
+
 @app.context_processor
 def inject_globals():
     # переменные доступны во всех шаблонах
     return {
         "cart_count": sum(get_cart().values()),
         "is_admin": bool(session.get("is_admin")),
+        "current_user": get_current_user(),
     }
-
 # ---------- страницы магазина ----------
 
 @app.route("/")
@@ -106,7 +111,9 @@ def product(product_id):
 @app.route("/cart")
 def cart():
     items, total = cart_items()
-    return render_template("cart.html", items=items, total=total, form={}, error=None)
+    user = get_current_user()
+    form = {"name": user.name} if user else {}
+    return render_template("cart.html", items=items, total=total, form=form, error=None)
 
 
 @app.post("/cart/add/<int:product_id>")
@@ -170,7 +177,9 @@ def order_create():
     if error:
         return render_template("cart.html", items=items, total=total, form=request.form, error=error)
 
-    order = Order(customer_name=name, phone=phone, address=address, total_price=total)
+    user = get_current_user()
+    order = Order(customer_name=name, phone=phone, address=address,
+                  total_price=total, user_id=user.id if user else None)
     db.session.add(order)
     for it in items:
         product = it["product"]
@@ -186,12 +195,90 @@ def order_create():
 
 @app.route("/order/<int:order_id>")
 def order_done(order_id):
-    if session.get("last_order") != order_id:
-        abort(404)
     order = db.get_or_404(Order, order_id)
+    user = get_current_user()
+    is_owner = bool(user and order.user_id == user.id)
+    if session.get("last_order") != order_id and not is_owner:
+        abort(404)
     return render_template("order_done.html", order=order)
 
+# ---------- аккаунты покупателей ----------
 
+def login_required(view):
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        if not get_current_user():
+            return redirect(url_for("login", next=request.path))
+        return view(*args, **kwargs)
+    return wrapped
+
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if get_current_user():
+        return redirect(url_for("account_orders"))
+
+    error = None
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+        password2 = request.form.get("password2", "")
+
+        if not (name and email and password):
+            error = "Заполните все поля."
+        elif not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
+            error = "Введите корректный email."
+        elif len(password) < 6:
+            error = "Пароль должен быть не короче 6 символов."
+        elif password != password2:
+            error = "Пароли не совпадают."
+        elif User.query.filter_by(email=email).first():
+            error = "Аккаунт с таким email уже существует."
+        else:
+            user = User(name=name, email=email)
+            user.set_password(password)
+            db.session.add(user)
+            db.session.commit()
+            session["user_id"] = user.id
+            return redirect(url_for("account_orders"))
+
+    return render_template("register.html", error=error, form=request.form)
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if get_current_user():
+        return redirect(url_for("account_orders"))
+
+    error = None
+    if request.method == "POST":
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+        user = User.query.filter_by(email=email).first()
+        if user and user.check_password(password):
+            session["user_id"] = user.id
+            nxt = request.args.get("next", "")
+            if nxt.startswith("/") and not nxt.startswith("//"):
+                return redirect(nxt)
+            return redirect(url_for("account_orders"))
+        error = "Неверный email или пароль."
+
+    return render_template("login.html", error=error)
+
+
+@app.post("/logout")
+def logout():
+    session.pop("user_id", None)
+    return redirect(url_for("index"))
+
+
+@app.route("/account")
+@login_required
+def account_orders():
+    user = get_current_user()
+    orders = Order.query.filter_by(user_id=user.id).order_by(Order.created_at.desc()).all()
+    return render_template("account_orders.html", orders=orders)
 # ---------- админ-панель ----------
 
 def admin_required(view):
@@ -323,8 +410,23 @@ def admin_product_edit(product_id):
 @admin_required
 def admin_orders():
     orders = Order.query.order_by(Order.created_at.desc()).all()
-    return render_template("admin_orders.html", orders=orders)
+    return render_template("admin_orders.html", orders=orders, statuses=ORDER_STATUSES)
 
+
+@app.post("/admin/orders/<int:order_id>/status")
+@admin_required
+def admin_order_status(order_id):
+    order = db.get_or_404(Order, order_id)
+    new_status = request.form.get("status")
+
+    # отменённый заказ окончательный; другие статусы можно менять свободно
+    if new_status in ORDER_STATUSES and order.status != "Отменён" and new_status != order.status:
+        if new_status == "Отменён":
+            for it in order.items:        # при отмене возвращаем товар на склад
+                it.product.stock += it.quantity
+        order.status = new_status
+        db.session.commit()
+    return redirect(url_for("admin_orders"))
 # ---------- страницы ошибок ----------
 
 @app.errorhandler(404)
