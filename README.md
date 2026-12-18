@@ -42,13 +42,15 @@
 git clone https://github.com/damirsazin86-stack/TechBhop.git
 cd TechBhop
 ```
-
 2. Создать и включить виртуальное окружение (Windows PowerShell):
 
 ```
 py -m venv venv
-venv\Scripts\activate
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+venv\Scripts\Activate.ps1
 ```
+
+Команда `Set-ExecutionPolicy` разрешает запуск скриптов только в текущем окне терминала и ничего не меняет в системе. Она нужна, если PowerShell выдаёт ошибку «выполнение сценариев отключено». Если запускать проект в командной строке (cmd), вместо неё используйте `venv\Scripts\activate.bat`.
 
 3. Установить зависимости:
 
